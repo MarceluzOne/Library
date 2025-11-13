@@ -16,9 +16,12 @@ class BookController extends Controller
      */
     public function index()
     {
-        {
-        return Book::with(['user:id,name', 'categories:id,name'])->paginate(10);
-        }
+        return Book::with([
+            'user:id,name',
+            'categories:id,name'
+            ])
+            ->paginate(10);
+        
     }
 
     /**
@@ -26,7 +29,6 @@ class BookController extends Controller
      */
     public function store(StoreBookRequest $request)
     {
-        {
         $data = $request->validated();
         
         // Atribui o user_id do usuário autenticado (Requisito 1:N)
@@ -44,14 +46,14 @@ class BookController extends Controller
 
         return response()->json($book, 201);
     }
-    }
 
     /**
      * Display the specified resource.
      */
     public function show(Book $book)
     {
-        return $book->load('user:id,name', 'categories:id,name');
+        $book->load('user:id,name', 'categories:id,name');
+        return response()->json($book,201);
     }
 
     /**
